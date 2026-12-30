@@ -1,0 +1,23 @@
+import { describe, it, expect } from 'vitest';
+import * as THREE from 'three';
+import { lureAcc } from '../desktop/src/core/steering.js';
+
+const V = (x=0, y=0, z=0) => new THREE.Vector3(x, y, z);
+// 最小 lure（字段与 systems/lure.js 对外暴露的一致）
+const LURE = (p=V(0,1,0), k=1, range=1.25) => ({ p, k, range });
+
+describe('lureAcc（逗鱼光点追逐力）', () => {
+  it('范围内既被光点吸引，也绕光点盘旋', () => {
+    const acc=V();
+    const d=lureAcc(V(0.5,1,0), LURE(), acc);
+    expect(d).toBeCloseTo(0.5, 5);
+    expect(acc.x).toBeLessThan(0);              // 鱼在 +x，被吸向原点的光点
+    expect(Math.abs(acc.z)).toBeGreaterThan(0.01);
+  });
+
+  it('正好压在光点上（距离≈0）→ 不产生数值爆炸', () => {
+    const acc=V();
+    expect(lureAcc(V(0,1,0), LURE(), acc)).toBe(-1);
+    expect(Number.isFinite(acc.x)).toBe(true);
+  });
+});

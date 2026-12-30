@@ -1,0 +1,21 @@
+[
+ { "clause":"T1.2", "scenes":["iwagumi","donha","yururi","ashy"], "rule":"no_table",
+  "reason":"ADA 柜与缸同宽，没有外露台面可取样；墙、影、悬空、焦散仍按原条款核验",
+  "evidence":["docs/reference/waivers.md"] },
+ { "clause":"T5.1", "scenes":["iwagumi","donha","yururi","ashy"], "rule":"lamp_reflection",
+  "reason":"三盏等距吊灯的倒影让反射项出现空间周期峰 0.927–0.928；波面法线本身无周期",
+  "evidence":["docs/reference/waivers.md"],
+  "limits":{ "spatialPeak":0.98, "temporal":0.98, "correlation":0.999 } },
+ { "clause":"T5.3", "scenes":["donha"], "rule":"regions",
+  "reason":"主峰背阴区在根脚机位受镜头前光柱晃动影响，三轮实测 1.19–1.27/255；直射漏光严格为 0",
+  "evidence":["docs/reference/waivers.md"],
+  "limits":{ "regions":["cam_wood_root/p1"], "difference255":2.0, "leak":0 } },
+ { "clause":"T5.3", "scenes":["ashy"], "rule":"regions",
+  "reason":"主视机位沉木漏光 5.53e-8，是半精度最小单位 2⁻²⁴ 的取整，不是漏光",
+  "evidence":["docs/reference/waivers.md"],
+  "limits":{ "regions":["cam_hero/wood"], "difference255":1, "leak":5.9604644775390625e-8 } },
+ { "clause":"L2.1", "scenes":["pond","garden"], "rule":"saturated_fish",
+  "reason":"橙红的鱼底色极饱和，单开绿灯时灯色的红分量是 0，该有的红反射表达不出来，混开才有；各通道单开相加因此少 1.7% / 2.0%。关掉窄带底色修正即恢复。2026-12-20 登记",
+  "evidence":["docs/reference/waivers.md"],
+  "limits":{ "clause":0.015, "fish":0.979, "duv":0.0055 } }
+]

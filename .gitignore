@@ -1,0 +1,24 @@
+# 依赖与构建产物
+node_modules/
+dist/
+
+# 工具的中间产物、验收缓存和截图；Windows 下测试也把临时目录指到这里
+.tmp/
+.cache/
+
+# 本机才有的东西
+/private/
+CLAUDE.local.md
+native/
+.claude/
+.cursor/
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.env
+.env.*
+*.log
+.DS_Store
+Thumbs.db
+__pycache__/
+*.pyc
