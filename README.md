@@ -19,7 +19,14 @@
 
 没有任务，没有金币，没有内购，忘了喂也不会死。
 
-## 跑起来
+## 下载（Windows）
+
+到 [Releases](https://github.com/TimesGo/aquarium/releases/latest) 下载单个 exe，双击就开，不用安装。第一次打开会解压到本机，约占 1.2 GB。需要 64 位 Windows 10 或 11 和支持 WebGPU 的显卡，主要在 RTX 5070 Ti 上测过。
+
+程序没有购买签名证书，Windows 可能提示“已保护你的电脑”，点“更多信息”再点“仍要运行”。
+
+## 从源码跑
+
 
 需要支持 WebGPU 的显卡和 Chrome 或 Edge，Node 24（或 22.12 以上）。主要在 Windows + RTX 5070 Ti 上开发，Apple Silicon 上适配过流畅模式，其他显卡没有系统测过。
 

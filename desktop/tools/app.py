@@ -62,7 +62,7 @@ def check(a):
     with sync_playwright() as p:
         x = App(a.exe, data, p); want('第一次打开是经典混养', x.pg.evaluate('()=>__dt.def?.id ?? null') in ('classic', None), x.pg.url)
         got = []; x.pg.on('response', lambda r: 'motion.bin' in r.url and got.append((r.url.rsplit('/', 1)[1], r.status))); x.go('garden')
-        want('两种金鱼的实拍动作都读到了', sorted(got)==[('ranchu-motion.bin', 200), ('ryukin-motion.bin', 200)], got)
+        want('没带实拍动作，两种金鱼改用程序步态' if a.no_motion else '两种金鱼的实拍动作都读到了', sorted(got)==[(f'{n}-motion.bin', 204 if a.no_motion else 200) for n in ('ranchu', 'ryukin')], got)
         want('动作与网格对得上', not any('实拍动作' in m for m in x.log), [m for m in x.log if '实拍动作' in m])
         x.pg.evaluate("()=>{const k='aquarium.desktop.v1',d=JSON.parse(localStorage.getItem(k)??'{}');localStorage.setItem(k,JSON.stringify({...d,probe:7}))}")
         press(x.proc.pid, '{F11}'); time.sleep(2); full = x.pg.evaluate('()=>[innerWidth,innerHeight,screen.width,screen.height]'); want('F11 进全屏', full[:2]==full[2:], full)
@@ -77,7 +77,7 @@ def check(a):
             x.go(tank); x.pg.wait_for_function("()=>document.getElementById('msg').classList.contains('done')", timeout=30000); time.sleep(1); shot = OUT/f'open-{tank}.png'; x.pg.screenshot(path=str(shot))
             if (spread := np.asarray(Image.open(shot).convert('L').resize((192, 108))).std())<12: black.append((tank, round(float(spread), 1)))
         want(f'{len(TANKS)} 口缸都打得开、有画面', not black, black)
-        want('没有报错', not [m for m in x.log if 'powerPreference' not in m], x.log[:3]); x.close()
+        rest = [m for m in x.log if 'powerPreference' not in m]; want('没有报错', not rest, rest[:3]); x.close()
     print('全部通过' if not bad else f"没过 {len(bad)} 项：{'、'.join(bad)}"); return bool(bad)
 
 
@@ -131,6 +131,7 @@ def soak(a):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); ap.add_argument('what', choices=('check', 'soak')); ap.add_argument('--exe', type=Path, default=HOME/'Aquarium.exe')
     ap.add_argument('--hours', type=float, default=4); ap.add_argument('--switch', type=float, default=0, help='每几分钟换一口缸'); ap.add_argument('--busy', action='store_true', help='边放边用声音和互动'); ap.add_argument('--tank', default='reef', choices=TANKS); ap.add_argument('--name', default='soak')
+    ap.add_argument('--no-motion', action='store_true', help='查没带金鱼动作文件的公开版')
     a = ap.parse_args(); OUT.mkdir(parents=True, exist_ok=True)
     if not a.exe.exists(): ap.error(f'没有 {a.exe}，先运行 npm run install:local')
     return (check if a.what=='check' else soak)(a)

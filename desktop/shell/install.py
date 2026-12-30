@@ -58,6 +58,7 @@ def main():
         to = home/(EXE if f.name=='electron.exe' else f.name)
         if not to.exists() or to.stat().st_size!=f.stat().st_size or abs(to.stat().st_mtime-f.stat().st_mtime)>2: shutil.copy2(f, to)
     mirror(DESK/'dist', app/'dist', 'selftest.png'); mirror(DESK/'shell', app/'shell', 'install.py', 'start.cjs', 'icon.png')
+    for f, name in (('LICENSE', '水族箱-LICENSE.txt'), ('CREDITS.md', '水族箱-CREDITS.md')): shutil.copy2(ROOT/f, home/name)      # 素材许可要求随程序带上署名；同名的 LICENSE 是 Electron 的
     (app/'.assets-src').mkdir(exist_ok=True)
     for f in (DESK/'.assets-src').glob('*-motion.bin'):
         if f.name in ('ryukin-motion.bin', 'ranchu-motion.bin'): shutil.copy2(f, app/'.assets-src'/f.name)
